@@ -1,10 +1,16 @@
 # 沉浸式翻译规则转流畅阅读
 
-把沉浸式翻译的网页适配规则转换成流畅阅读可导入的 v1 JSON。仓库也提供一份可直接导入的 GitHub 规则，可保护文件名、目录名和代码，同时翻译 README、Issue、PR 等正文。
+把沉浸式翻译的网页适配规则转换成流畅阅读可导入的 v1 JSON。
 
-## 只优化 GitHub
+## 导入流畅阅读
 
-下载 [fluentread-github-rules.json](https://raw.githubusercontent.com/timelic/immersive-to-fluentread/main/fluentread-github-rules.json)，按下文步骤导入。规则沿用转换器生成的 GitHub 规则 ID，合并时会更新对应规则。使用两份规则包时，先导入完整包，再导入这份 GitHub 规则。
+下载 [完整规则包 fluentread-rules.json](https://raw.githubusercontent.com/timelic/immersive-to-fluentread/main/fluentread-rules.json)，即可直接导入。
+
+1. 打开 **设置 → 工具与学习 → 网站规则 → 正文适配 → JSON 与备份**。
+2. 选择 **导入并合并**，选中规则 JSON，然后点击 **保存并应用**。
+3. 用「生效预览」检查目标网址是否命中规则。刷新网页后重新翻译，确认识别范围。
+
+合并时，同 ID 的规则会更新。上游删除或改名的条目，可以在流畅阅读中手动移除旧规则。
 
 ## 生成完整规则包
 
@@ -16,7 +22,7 @@ cd immersive-to-fluentread
 node convert.mjs
 ```
 
-默认从沉浸式翻译的官方仓库下载当前配置。公开配置仓库未标注许可证，因此完整规则包和转换报告由使用者在本地生成。
+转换器默认从沉浸式翻译的官方仓库下载当前配置，并生成以下文件。
 
 - `fluentread-rules.json` 可直接导入流畅阅读。
 - `conversion-report.json` 记录输入文件的 SHA-256、输出规则、跳过原因和未转换字段。
@@ -26,14 +32,6 @@ node convert.mjs
 ```sh
 node convert.mjs --input /path/to/default_config.json
 ```
-
-## 导入流畅阅读
-
-1. 打开 **设置 → 工具与学习 → 网站规则 → 正文适配 → JSON 与备份**。
-2. 选择 **导入并合并**，选中规则 JSON，然后点击 **保存并应用**。
-3. 用「生效预览」检查目标网址是否命中规则。刷新网页后重新翻译，确认识别范围。
-
-合并时，同 ID 的规则会更新。上游删除或改名的条目，可以在流畅阅读中手动移除旧规则。
 
 ## 转换范围
 
