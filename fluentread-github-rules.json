@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "immersive-github-7cdadbde99a7b174",
+      "name": "GitHub · 正文翻译与文件名保护",
+      "match": {
+        "hosts": [
+          "github.com"
+        ],
+        "excludePaths": [
+          "/*/*/settings",
+          "/*/*/settings/*",
+          "/settings/*",
+          "/sponsors/*",
+          "/readme/*",
+          "/readme/",
+          "/features/*",
+          "/codespaces",
+          "/customer-stories/*",
+          "/signup",
+          "/login",
+          "/marketplace",
+          "/github-copilot*",
+          "/collections*",
+          "/resources/events*",
+          "/pricing*"
+        ]
+      },
+      "mode": "augment",
+      "priority": 550,
+      "allScopes": true,
+      "content": [
+        {
+          "key": "markdown-lines",
+          "css": [
+            ".markdown-body p:has(> br)"
+          ],
+          "resolve": "closest",
+          "splitOnBr": true
+        },
+        {
+          "key": "markdown-paragraphs",
+          "css": [
+            ".markdown-body :is(p, h1, h2, h3, h4, h5, h6, summary, figcaption)",
+            "#wiki-wrapper .gh-header-title"
+          ],
+          "resolve": "closest"
+        },
+        {
+          "key": "markdown-structure",
+          "css": [
+            ".markdown-body :is(li, blockquote, dt, dd, th, td)",
+            ".markdown-body [data-testid^=\"tasklist-item-\"] [class*=\"TaskListItem-module__task-list-html__\"]"
+          ],
+          "resolve": "self",
+          "atomic": false
+        },
+        {
+          "key": "issue-pull-discussion-title",
+          "css": [
+            "main :is([data-testid=\"issue-title\"], [data-testid=\"pull-request-title\"], [data-testid=\"issue-pr-title-link\"], [data-testid=\"issue-listitem-title-link\"], [data-testid=\"listitem-title-link\"])",
+            "main :is(.gh-header-title, [aria-label=\"Issues\"], [aria-labelledby=\"discussions-list\"]) .markdown-title",
+            "main :is(#discussion-title, .discussion-title, .js-issue-title)",
+            "main [data-component=\"TitleArea\"] h1[class*=\"inlineTitle__\"] [class*=\"markdownTitle__\"]"
+          ],
+          "resolve": "closest"
+        },
+        {
+          "key": "description",
+          "css": [
+            "main :is(p, div)[itemprop=\"about\"]",
+            "main :is(p, div)[itemprop=\"description\"]",
+            "main [class*=\"sidebarSection\"] > p[class*=\"description__\"]",
+            "main :is([data-testid=\"repository-description\"], .repos-list-description, .repo-description p, .user-profile-bio)"
+          ],
+          "resolve": "closest",
+          "atomic": false
+        },
+        {
+          "key": "commit-message",
+          "css": [
+            "main [data-testid=\"commit-row-item\"] [data-listview-item-title-container] h4 a",
+            "main :is(.react-directory-row-commit-cell, [data-testid=\"latest-commit-details\"]) a[href*=\"/commit/\"]:not(.sha)",
+            "main :is(p.commit-title, .commit-message, .commit-desc):not(pre):not(code)"
+          ],
+          "resolve": "closest",
+          "atomic": false
+        },
+        {
+          "key": "repository-search-description",
+          "css": [
+            "main [data-testid=\"results-list\"] [class^=\"resultContent__\"]:has(.search-title [class*=\"truncatedName__\"]) > [class^=\"Content__\"]"
+          ],
+          "resolve": "closest"
+        }
+      ],
+      "exclude": [
+        "#repos-file-tree-sidebar",
+        "[data-telemetry-action=\"code_view.file_tree.region\"]",
+        "main :is([aria-label=\"Repository files\"], [role=\"tree\"]):not(.markdown-body, .markdown-body *)",
+        "main :is(.react-code-file-contents, .react-line-numbers, .js-file-line-container, .blob-code, .js-suggested-changes-blob.diff-view)",
+        "main :is([data-testid=\"diff-file-tree\"], [data-testid=\"diff-file-list\"], .file-diff-split, .file-diff-unified)",
+        "header[aria-label=\"Global navigation menu\"]",
+        "nav[aria-label=\"Repository\"]:not(.markdown-body, .markdown-body *)",
+        "main :is([data-testid=\"repo-header-actions\"], [data-component=\"PageHeader.ContextAreaActions\"], [data-testid=\"search-modal\"])",
+        "main :is(dialog, [role=\"dialog\"], [role=\"menu\"], [role=\"tablist\"], form[role=\"search\"]):not(.markdown-body, .markdown-body *)",
+        "main [data-testid=\"comment-header\"]:not(.markdown-body, .markdown-body *):not(:has(.markdown-body))",
+        "main :is(.timeline-comment-header, .review-thread-reply, .js-previewable-comment-form):not(.markdown-body, .markdown-body *)",
+        "section[data-release-anchor] include-fragment[src*=\"/releases/expanded_assets/\"]",
+        "section[data-release-anchor] details:has(include-fragment[src*=\"/releases/expanded_assets/\"])",
+        "main :is([data-target=\"diff-layout.fileTree\"], [data-target=\"diff-layout.fileTreeContainer\"], .file-header[data-path], .blob-num)",
+        "main [class~=\"wiki-pages-box\"]",
+        "main [data-testid=\"desktop-filters\"]"
+      ],
+      "omit": [
+        "main :is(.react-directory-filename-cell, .react-directory-row-name-cell-large-screen, .react-directory-row-name-cell-small-screen, [data-testid=\"path-name-segment\"], [data-testid=\"breadcrumbs-filename\"], #file-name-id, #sticky-file-name-id)",
+        "main :is([data-testid=\"breadcrumbs\"], #repos-header-breadcrumb, #sticky-breadcrumb) :is(a, li):not(.markdown-body, .markdown-body *)",
+        "main :is(#repo-title-component, [data-testid=\"repo-name-link\"], [data-testid=\"repo-visibility-label\"], [data-testid=\"list-row-repo-name-and-number\"])",
+        "main :is([id^=\"ref-picker-\"], .ref-selector-button-text-container, .commit-ref, .head-ref, .base-ref):not(.markdown-body, .markdown-body *)",
+        "main :is(.file-info a[title], .file-header [data-path], .file-header [data-file-path], .file-info [data-testid=\"file-name\"])",
+        "main :is(a.sha, a.commit-sha, [data-testid=\"commit-group-title\"], .react-directory-commit-age):not(.markdown-body, .markdown-body *)",
+        "main :is(.author, .assignee, .vcard-names-container, [data-testid=\"author-filter-link\"], [data-testid=\"author-link\"], [data-testid=\"issue-body-header-author\"]):not(.markdown-body, .markdown-body *)",
+        "main :is([data-testid=\"issue-labels\"], [data-testid=\"created-at\"], [data-testid=\"timestamp-container\"], [class*=\"issueNumberText\"], .topic-tag):not(.markdown-body, .markdown-body *)",
+        "main :is(relative-time, time-ago, local-time):not(.markdown-body, .markdown-body *)",
+        "section[data-release-anchor] > h2.sr-only",
+        "section[data-release-anchor] a[href*=\"/releases/tag/\"]:not(.markdown-body, .markdown-body *)",
+        "main :is(.gh-header-number, .discussion-sidebar-item .topic-tag):not(.markdown-body, .markdown-body *)",
+        "main [data-testid=\"results-list\"] .search-title a:has([class*=\"truncatedName__\"])",
+        "main [data-component=\"TitleArea\"] :is([class*=\"titleSuffix__\"], h1[class*=\"inlineTitle__\"] .sr-only)",
+        "main [data-component=\"PageHeader\"] [data-component=\"StateLabel\"]:not(.markdown-body, .markdown-body *)"
+      ],
+      "protect": [
+        ".markdown-body :is(pre, code, kbd, samp)",
+        ".markdown-body :is(a.user-mention, a.team-mention, a.issue-link, a.commit-link, g-emoji)",
+        "main :is(.js-issue-title, .markdown-title, [data-testid=\"issue-listitem-title-link\"]) :is(code, kbd, samp)"
+      ],
+      "watchIgnore": [
+        "#repos-file-tree-sidebar",
+        ".react-blob-sticky-header",
+        ".react-line-numbers",
+        "main relative-time"
+      ]
+    }
+  ]
+}
